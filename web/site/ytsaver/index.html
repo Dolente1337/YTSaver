@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f4">
+<meta name="referrer" content="no-referrer">
+<title>YTSaver · dolente.se</title>
+<meta name="description" content="Choose MP4, WebM or MP3 for a YouTube video you have permission to download.">
+<link rel="canonical" href="https://dolente.se/ytsaver/">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body.landing-body{background:radial-gradient(ellipse at 75% 4%,#e0f3ed,transparent 58%),var(--bg)}
+main{flex:1;margin:clamp(22px,6vh,68px) auto 64px;width:min(100%,680px)}
+h1{font-size:clamp(38px,6vw,54px);letter-spacing:-.05em;line-height:1.12;margin:0}
+.heading{display:flex;align-items:center;gap:15px}
+.heading svg{width:53px;color:#116953;background:#d2ede4;padding:11px;border-radius:17px}
+.intro{font-size:17px;color:var(--muted);margin:14px 0 28px}
+.panel{padding:clamp(18px,4vw,32px);background:white;border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow)}
+label,legend{display:block;font-weight:650;font-size:14px;margin-bottom:8px;padding:0}
+input,select,button,.action{border-radius:12px;min-height:50px;border:1px solid #dcdfe2;background:#fafafa;color:var(--text);font-size:15px}
+input,select{width:100%;padding:0 13px}
+input{padding-right:79px}
+.entry{position:relative}
+.entry button{position:absolute;right:7px;top:7px;min-height:36px;font-size:13px;font-weight:650;color:#12654f;background:#e2f2eb;border:0;padding:0 13px;border-radius:8px}
+.options{margin:23px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.choices{display:flex;background:#f1f2f3;border-radius:12px;padding:4px}
+.choices label{cursor:pointer;flex:1;text-align:center;padding:10px 0;line-height:22px;margin:0;color:#60626b;font-size:14px}
+.choices input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px}
+.choices input:checked+label{background:white;color:#116953;border-radius:9px;box-shadow:0 1px 5px #21334525}
+.choices input:focus-visible+label{outline:2px solid #3574c2}
+select:disabled{opacity:.6}
+.action{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-size:16px;font-weight:700;color:white;border:0;background:#15765e;cursor:pointer}
+.action:hover{background:#105c49;color:white}
+.action svg{width:20px}
+.action:disabled{background:#737e7b;cursor:default}
+#cancel{width:100%;margin-top:12px}
+#progress{width:100%;height:8px;display:block;accent-color:#15765e;margin-top:16px}
+#message:not(:empty){font-size:14px;margin-top:14px;color:#12654f}
+#message.error{color:#ae3d2c}
+#preview{display:flex;gap:15px;align-items:center;margin-top:15px;background:#f6f7f7;border-radius:12px;padding:10px;font-size:14px}
+#preview img{border-radius:8px;width:28%;aspect-ratio:16/9;object-fit:cover}
+#preview a{text-decoration:underline;text-underline-offset:3px}
+#preview strong{display:block}
+.note{font-size:13px;color:var(--muted);margin:19px 2px 0}
+.note a{color:#116953;text-decoration:underline}
+.landing-footer a{color:#52605c}
+@media(max-width:580px){.options{grid-template-columns:1fr;gap:15px;margin:18px 0}.intro{font-size:15px}.heading svg{width:43px;padding:9px;border-radius:13px}main{margin-top:25px}.landing-header-caption{padding:6px 12px}}
+</style>
+</head>
+<body class="landing-body">
+<div class="landing-shell">
+<header class="landing-topline"><a class="domain-mark" href="/"><span class="square-symbol" aria-hidden="true">d</span>dolente.se</a><a href="/" class="landing-header-caption">← Home</a></header>
+<main>
+<div class="heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><h1>YTSaver</h1></div>
+<p class="intro">Save a YouTube video or just the audio.</p>
+<form class="panel" id="form">
+<fieldset id="controls">
+<label for="link">YouTube link</label>
+<div class="entry"><input id="link" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="youtube.com/watch?v=…" required><button type="button" id="paste">Paste</button></div>
+<div id="preview" hidden><img alt="" id="cover"><div><strong>Selected video</strong><a id="open" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a></div></div>
+<div class="options">
+<fieldset><legend>Format</legend><div class="choices">
+<input type="radio" name="format" id="mp4" value="MP4" checked><label for="mp4">MP4</label>
+<input type="radio" name="format" id="webm" value="WebM"><label for="webm">WebM</label>
+<input type="radio" name="format" id="mp3" value="MP3"><label for="mp3">MP3</label>
+</div></fieldset>
+<div><label for="quality">Quality</label><select id="quality"><option value="1080">Up to 1080p</option><option value="720" selected>Up to 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option><option value="audio" hidden>Best audio</option></select></div>
+</div>
+</fieldset>
+<button class="action" id="save"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="caption">Download MP4</span></button>
+<progress id="progress" max="100" hidden></progress>
+<div id="message" role="status" aria-live="polite"></div>
+<button type="button" id="cancel" hidden>Cancel</button>
+<a class="action" id="file" hidden>Save file</a>
+</form>
+<p class="note">Public videos up to 10 minutes. Maximum file size 200 MB. Only download content you have permission to save and follow YouTube’s terms.</p>
+<p class="note">The preview loads from YouTube. When you select Download, YTSaver sends the video ID and your settings to the download server. Unclaimed files expire after three minutes.</p>
+<noscript>Enable JavaScript to use YTSaver.</noscript>
+</main>
+<footer class="landing-footer"><a href="/">dolente.se</a><a href="https://github.com/Dolente1337/YTSaver">YTSaver on GitHub ↗</a></footer>
+</div>
+<script>
+'use strict';
+const endpoint = '';
+const el = id => document.getElementById(id);
+const form=el('form'), link=el('link'), quality=el('quality'), file=el('file'), progress=el('progress');
+let active, previous='720', expiry;
+function videoId(raw){
+  try{
+    const value=raw.trim();
+    const u=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);
+    if(u.username||u.password||u.port) return;
+    let id;
+    if(['youtu.be','www.youtu.be'].includes(u.hostname)) id=u.pathname.slice(1).replace(/\/$/,'');
+    if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(u.hostname))
+      id=u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})\/?$/)?.[1];
+    if(/^[\w-]{11}$/.test(id))return id;
+  }catch{}
+}
+function message(text,error=false){
+  el('message').textContent=text;
+  el('message').className=error?'error':'';
+}
+function reset(){
+  clearTimeout(expiry);
+  file.hidden=true;
+  file.removeAttribute('href');
+  el('save').hidden=false;
+  el('caption').textContent='Download '+form.elements.format.value;
+  message('');
+}
+function preview(){
+  reset();
+  const id=videoId(link.value);
+  el('paste').textContent=link.value?'Clear':'Paste';
+  el('preview').hidden=!id;
+  if(!id)return;
+  el('cover').src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  el('open').href='https://www.youtube.com/watch?v='+id;
+}
+link.oninput=preview;
+el('paste').onclick=async()=>{
+  try{link.value=link.value?'':await navigator.clipboard.readText();preview()}
+  catch{message('Paste the link into the field using your browser.',true)}
+  link.focus();
+};
+form.onchange=event=>{
+  if(event.target===link)return;
+  reset();
+  if(quality.value!=='audio')previous=quality.value;
+  quality.disabled=el('mp3').checked;
+  quality.value=quality.disabled?'audio':previous;
+};
+el('cancel').onclick=()=>active?.abort();
+file.onclick=()=>setTimeout(()=>{reset();message('Check your browser’s downloads for the file.')},300);
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if(active)return;
+  reset();
+  const id=videoId(link.value);
+  if(!id){message('Enter a YouTube video or Shorts link.',true);link.focus();return}
+  if(!endpoint){message('The download server is not connected yet. Preview is available.',true);return}
+  const data={id,format:form.elements.format.value,height:Number(quality.value)||720};
+  active=new AbortController();
+  const timeout=setTimeout(()=>active?.abort('timeout'),550000);
+  el('controls').disabled=true;
+  el('save').hidden=true;
+  el('cancel').hidden=progress.hidden=false;
+  progress.removeAttribute('value');
+  message('Connecting to the download server…');
+  try{
+    const response=await fetch(endpoint+'/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:active.signal});
+    if(response.status===429)throw Error('The server is busy. Please retry in a minute.');
+    if(!response.ok)throw Error('The server is unavailable. Please retry later.');
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer='';
+    for(;;){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer+=value;
+      const lines=buffer.split('\n');buffer=lines.pop();
+      for(const line of lines){
+        if(!line)continue;
+        const update=JSON.parse(line);
+        if(update.error)throw Error(update.error);
+        if(/^[a-f0-9]{48}$/.test(update.key)){
+          file.href=endpoint+'/file/'+update.key;
+          file.textContent='Save '+data.format+' · '+(update.size/1000000).toFixed(1)+' MB';
+          file.hidden=false;
+          message('Ready to save. This link expires in three minutes.');
+          expiry=setTimeout(()=>{reset();message('This link expired. Prepare the file again.')},180000);
+          return;
+        }
+        const percent=Number.isFinite(update.percent);
+        if(percent)progress.value=update.percent;else progress.removeAttribute('value');
+        message(update.stage+(percent?' · '+Math.round(update.percent)+'%':''));
+      }
+    }
+    throw Error('Connection interrupted. Please retry.');
+  }catch(e){
+    const reason=active.signal.reason;
+    message(reason?(reason==='timeout'?'Time limit reached. Try a shorter video.':'Cancelled.'):e instanceof TypeError?'Could not reach the download server. Please retry.':e.message,true);
+    el('caption').textContent='Retry';
+  }finally{
+    clearTimeout(timeout);
+    el('controls').disabled=false;
+    el('save').hidden=!file.hidden;
+    el('cancel').hidden=progress.hidden=true;
+    active=null;
+  }
+};
+preview();
+</script>
+</body></html>

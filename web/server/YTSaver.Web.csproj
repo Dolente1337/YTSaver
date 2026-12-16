@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../YTSaver/Models/Media.cs;../../YTSaver/Services/*.cs" />
+    <PackageReference Include="Joveler.Compression.XZ" Version="5.0.2" />
+  </ItemGroup>
+</Project>
