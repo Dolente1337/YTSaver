@@ -129,7 +129,8 @@ public sealed class ToolInstaller : IToolInstaller
             var asset = release.GetProperty("assets").EnumerateArray().Single(a =>
             {
                 var file = a.GetProperty("name").GetString()!;
-                return package == Converter ? file.StartsWith("ffmpeg-N-", StringComparison.Ordinal)
+                return package == Converter ? (file.StartsWith("ffmpeg-N-", StringComparison.Ordinal)
+                    || file == "ffmpeg-master-latest" + package.Asset)
                     && file.EndsWith(package.Asset, StringComparison.Ordinal) : file == package.Asset;
             });
             var digest = asset.GetProperty("digest").GetString();
