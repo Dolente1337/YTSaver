@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Streamlet.ViewModels" x:Class="Streamlet.Views.MainWindow"
-        x:DataType="vm:MainViewModel" Title="Streamlet" Width="700" Height="630"
+        xmlns:vm="using:YTSaver.ViewModels" x:Class="YTSaver.Views.MainWindow"
+        x:DataType="vm:MainViewModel" Title="YTSaver" Width="700" Height="630"
         MinWidth="420" MinHeight="390" Background="#101216" Foreground="#F3F5F8"
         FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" WindowStartupLocation="CenterScreen">
   <Window.Styles>
@@ -42,7 +42,7 @@
           <PathIcon Width="19" Height="21" Foreground="#0E2521"
                     Data="M9 0H13V12L18 7L21 10L11 20L1 10L4 7L9 12Z M1 22H21V25H1Z"/>
         </Border>
-        <TextBlock Text="Streamlet" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock Text="YTSaver" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
       </StackPanel>
       <StackPanel Spacing="8" IsEnabled="{Binding !Busy}">
         <TextBlock Classes="label" Text="YouTube link"/>

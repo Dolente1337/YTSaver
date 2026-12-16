@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - run: dotnet build Streamlet.slnx -c Release
+      - run: dotnet build YTSaver.slnx -c Release
       - run: dotnet run --project Tests -c Release --no-build
       - run: dotnet run --project Tests -c Release --no-build -- --setup
       - if: runner.os == 'Linux'

@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
-using Streamlet;
-using Streamlet.Models;
-using Streamlet.Services;
-using Streamlet.ViewModels;
-using Streamlet.Views;
+using YTSaver;
+using YTSaver.Models;
+using YTSaver.Services;
+using YTSaver.ViewModels;
+using YTSaver.Views;
 
 static void Check(bool condition, string name)
 {
@@ -72,7 +72,7 @@ if (args.Contains("--media"))
     var runner = new ProcessRunner();
     var service = new MediaService(runner);
     var converter = (await new ToolInstaller(runner).Prepare(true, new Reporter(), default)).Converter!;
-    var folder = Directory.CreateTempSubdirectory("Streamlet test ");
+    var folder = Directory.CreateTempSubdirectory("YTSaver test ");
     const string source = "http://127.0.0.1:18381/demo.mp4";
     try
     {
@@ -107,14 +107,14 @@ if (args.Contains("--media"))
     finally { folder.Delete(true); }
 }
 
-if (Environment.GetEnvironmentVariable("STREAMLET_TEST_URL") is { Length: > 0 } url)
+if (Environment.GetEnvironmentVariable("YTSAVER_TEST_URL") is { Length: > 0 } url)
 {
     var service = new MediaService(new ProcessRunner());
     var source = YouTube.Normalize(url);
     using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(3));
     var info = await service.Inspect(source, timeout.Token);
     Check(info.Title.Length > 0 && info.Heights.Length > 0, "YouTube preview");
-    var folder = Directory.CreateTempSubdirectory("Streamlet-live-");
+    var folder = Directory.CreateTempSubdirectory("YTSaver-live-");
     try
     {
         var path = await service.Save(new(source, folder.FullName, OutputFormat.MP4, info.Heights.Min()),
@@ -129,6 +129,7 @@ AppBuilder.Configure<App>().UseSkia().WithInterFont()
     .SetupWithoutStarting();
 var window = new MainWindow();
 window.Show();
+Check(window.Title == "YTSaver" && typeof(App).Assembly.GetName().Name == "YTSaver", "application name");
 foreach (var width in new[] { 700, 420 })
 {
     window.Width = width;

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Streamlet.Models;
+namespace YTSaver.Models;
 
 public enum OutputFormat { MP4, WebM, MP3 }
 

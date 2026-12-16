@@ -1,7 +1,7 @@
 using System.Globalization;
-using Streamlet.Models;
+using YTSaver.Models;
 
-namespace Streamlet.Services;
+namespace YTSaver.Services;
 
 public class MediaService(ProcessRunner runner, IToolInstaller? installer = null)
 {
@@ -50,7 +50,7 @@ public class MediaService(ProcessRunner runner, IToolInstaller? installer = null
         if (!Path.IsPathFullyQualified(job.Folder))
             throw new ArgumentException("Choose a destination folder with an absolute path.");
         var paths = await tools.Prepare(true, progress, token);
-        var work = Directory.CreateDirectory(Path.Combine(job.Folder, ".streamlet-" + Guid.NewGuid().ToString("N")));
+        var work = Directory.CreateDirectory(Path.Combine(job.Folder, ".ytsaver-" + Guid.NewGuid().ToString("N")));
         try
         {
             string? file = null;

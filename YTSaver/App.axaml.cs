@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Streamlet.Views;
+using YTSaver.Views;
 
-namespace Streamlet;
+namespace YTSaver;
 
 public partial class App : Application
 {

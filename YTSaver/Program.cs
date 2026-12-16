@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace Streamlet;
+namespace YTSaver;
 
 internal static class Program
 {

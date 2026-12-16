@@ -3,9 +3,9 @@ using System.Text.Json;
 using Joveler.Compression.XZ;
 using System.Formats.Tar;
 using System.IO.Compression;
-using Streamlet.Models;
+using YTSaver.Models;
 
-namespace Streamlet.Services;
+namespace YTSaver.Services;
 
 public interface IToolInstaller
 {
@@ -26,6 +26,7 @@ public sealed class ToolInstaller : IToolInstaller
 
     private static readonly HttpClient Client = new(new HttpClientHandler { AllowAutoRedirect = false });
     private readonly string root;
+    private readonly string? legacy;
     private readonly HttpClient client;
     private readonly ProcessRunner runner;
     private static readonly bool Windows = OperatingSystem.IsWindows();
@@ -44,13 +45,26 @@ public sealed class ToolInstaller : IToolInstaller
         this.runner = runner;
         this.client = client ?? Client;
         root = directory ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Streamlet", "tools");
+            "YTSaver", "tools");
+        if (directory == null)
+            legacy = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Streamlet", "tools");
         if (!Path.IsPathFullyQualified(root)) throw new IOException("No local application directory available.");
     }
 
     public async Task<(string Downloader, string Runtime, string? Converter)> Prepare(bool download,
         IProgress<Transfer> progress, CancellationToken token)
     {
+        if (legacy != null && !Directory.Exists(root) && File.Exists(Path.Combine(legacy, ".lock"))
+            && File.Exists(Path.Combine(legacy, "yt-dlp.json")))
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(root)!);
+                Directory.Move(legacy, root);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
         Directory.CreateDirectory(root);
         using var handle = new FileStream(Path.Combine(root, ".lock"), FileMode.OpenOrCreate,
             FileAccess.ReadWrite, FileShare.None);
@@ -203,7 +217,7 @@ public sealed class ToolInstaller : IToolInstaller
                 ("api.github.com" or "github.com" or "release-assets.githubusercontent.com" or "objects.githubusercontent.com"))
                 throw new InvalidDataException("Unexpected download host.");
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
-            request.Headers.UserAgent.ParseAdd("Streamlet/1.1");
+            request.Headers.UserAgent.ParseAdd("YTSaver/1.1");
             var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
             if (response.IsSuccessStatusCode) return response;
             using (response)

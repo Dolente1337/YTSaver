@@ -3,13 +3,13 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
-using Streamlet.Services;
+using YTSaver.Services;
 
 static class InstallerTests
 {
     public static async Task Run(Action<bool, string> check)
     {
-        var root = Directory.CreateTempSubdirectory("Streamlet tests ");
+        var root = Directory.CreateTempSubdirectory("YTSaver tests ");
         using var server = new Releases();
         using var client = new HttpClient(server);
         var tools = new ToolInstaller(new FixtureRunner(), root.FullName, client);

@@ -1,10 +1,10 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Streamlet.Services;
-using Streamlet.ViewModels;
+using YTSaver.Services;
+using YTSaver.ViewModels;
 
-namespace Streamlet.Views;
+namespace YTSaver.Views;
 
 public partial class MainWindow : Window
 {

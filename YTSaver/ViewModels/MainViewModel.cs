@@ -1,10 +1,10 @@
 using System.ComponentModel;
 using System.Windows.Input;
 using Avalonia.Media.Imaging;
-using Streamlet.Models;
-using Streamlet.Services;
+using YTSaver.Models;
+using YTSaver.Services;
 
-namespace Streamlet.ViewModels;
+namespace YTSaver.ViewModels;
 
 public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 {
