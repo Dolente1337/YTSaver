@@ -3,13 +3,23 @@
 A single-video YouTube downloader for Windows and Linux. C# / .NET 10, Avalonia and MVVM.
 Use it only for material you have permission to download. Follow the source site's terms.
 
-## Start YTSaver
+## Install YTSaver
 
-1. Extract the entire release archive to a folder. On Windows x64, double-click **YTSaver.exe**. On a glibc-based Linux x64 desktop with X11 or XWayland, open **YTSaver** from the extracted folder.
-2. Paste a YouTube video link and select **Download**. The default is MP4 at the best available quality in your Downloads folder.
-3. Optionally select **Preview** first for a thumbnail, duration and resolution limits. Choose MP4, WebM or MP3 and browse to a different folder if desired.
+Open the [latest release](https://github.com/Dolente1337/YTSaver/releases/latest) and choose the archive for your computer under **Assets**. The two **Source code** links are for developers.
+
+| System | File | How to start |
+| --- | --- | --- |
+| Windows x64 | `YTSaver-1.1.0-win-x64.zip` | Right-click the ZIP, choose **Extract All**, then open **YTSaver.exe** in the extracted folder. |
+| Linux x64 (glibc, X11 or XWayland) | `YTSaver-1.1.0-linux-x64.tar.gz` | Extract the archive in your home folder and open **YTSaver**. If needed, enable **Allow executing file as program** in the file's permissions. |
+
+Keep all extracted files together. To upgrade, close the app and extract the new archive into a fresh folder. The release includes `SHA256SUMS` for optional integrity checks.
 
 The .NET runtime is included. No terminal, administrator access, PATH changes or separate tool installers are needed. The first use needs internet access to GitHub. Allow about 1 GB of free space for setup, plus room for your video and temporary media.
+
+## Download a video
+
+1. Paste a YouTube video link and select **Download**. The default is MP4 at the best available quality in your Downloads folder.
+2. Optionally select **Preview** before downloading to see the thumbnail, duration and resolution limits. Choose MP4, WebM or MP3 and browse to a different folder if desired.
 
 ## Automatic setup and updates
 
@@ -31,7 +41,7 @@ Conversion may take longer than the transfer, especially for WebM. During proces
 Cancel stops the process tree. Finished files keep the video ID and existing files are never overwritten.
 Temporary files go into a unique .ytsaver-* directory under the destination. Cleanup is best effort after cancellation.
 
-YTSaver has no backend, telemetry, account or advertising. Preview and download contact YouTube and its media hosts directly.
+The desktop app has no backend, telemetry, account or advertising. Preview and download contact YouTube and its media hosts directly.
 The application ignores local yt-dlp configuration and plugin directories.
 Age restrictions, regional restrictions, authentication requirements or rate limits can prevent downloads.
 
