@@ -1,12 +1,19 @@
 name: Build and test
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-latest
+            rid: linux-x64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +25,67 @@ jobs:
       - run: dotnet run --project Tests -c Release --no-build -- --setup
       - if: runner.os == 'Linux'
         run: bash Tests/media.sh
+      - name: Publish desktop app
+        run: dotnet publish YTSaver -c Release -r ${{ matrix.rid }} --self-contained true -o package/YTSaver
+      - name: Package and check files
+        shell: bash
+        run: |
+          set -eu
+          cd package
+          test -s YTSaver/LICENSE
+          test -s YTSaver/README.md
+          test -s YTSaver/notices/Avalonia.txt
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            test -x YTSaver/YTSaver
+            tar czf ../linux-x64.tar.gz YTSaver
+          else
+            test -s YTSaver/YTSaver.exe
+            7z a -tzip ../win-x64.zip YTSaver
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.rid }}
+          path: ${{ matrix.rid }}.*
+          if-no-files-found: error
+          compression-level: 0
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Release YTSaver v1.1.0'))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: dist
+      - name: Publish tested archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("YTSaver/YTSaver.csproj").findtext(".//Version"))')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd dist
+          unzip -tq win-x64.zip
+          tar xzf linux-x64.tar.gz
+          test -x YTSaver/YTSaver
+          mv win-x64.zip "YTSaver-$version-win-x64.zip"
+          mv linux-x64.tar.gz "YTSaver-$version-linux-x64.tar.gz"
+          sha256sum *.zip *.tar.gz > SHA256SUMS
+          gh release create "v$version" --target "$GITHUB_SHA" --title "YTSaver $version" --notes 'Standalone desktop downloads for Windows and Linux x64.
+
+          - Paste a YouTube link, preview the video and save MP4, WebM or MP3.
+          - The .NET runtime is included. YTSaver downloads and verifies yt-dlp, Deno and FFmpeg on first use and checks yt-dlp for updates.
+          - No administrator rights or PATH changes are required.
+
+          **Windows** — Extract the full ZIP and open YTSaver.exe.
+          **Linux** — Extract the TAR.GZ and open YTSaver on a glibc desktop with X11 or XWayland.
+
+          Allow about 1 GB for first-time setup. Keep the extracted folder intact. SHA256SUMS covers both packages. Only download material you have permission to save.' *.zip *.tar.gz SHA256SUMS
+          mkdir check
+          gh release download "v$version" -D check
+          cd check
+          sha256sum -c ../SHA256SUMS
+          cmp SHA256SUMS ../SHA256SUMS
