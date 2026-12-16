@@ -10,6 +10,7 @@
     </RadialGradientBrush>
   </Window.Background>
   <Window.Resources>
+    <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
     <FontFamily x:Key="Ink">avares://YTSaver/Assets#Cormorant Garamond Light</FontFamily>
     <SolidColorBrush x:Key="Field" Color="#141517"/>
     <SolidColorBrush x:Key="Line" Color="#6F5D43"/>
@@ -46,9 +47,6 @@
       <Setter Property="SelectionBrush" Value="#764330"/>
       <Setter Property="PlaceholderForeground" Value="{StaticResource Muted}"/>
     </Style>
-    <Style Selector="TextBox /template/ TextBlock#PART_Placeholder">
-      <Setter Property="Opacity" Value="1"/>
-    </Style>
     <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement, TextBox:focus /template/ Border#PART_BorderElement, ComboBox:pointerover /template/ Border#Background">
       <Setter Property="Background" Value="{StaticResource Field}"/>
       <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
@@ -74,6 +72,7 @@
       <Setter Property="BorderBrush" Value="#C77A59"/>
     </Style>
     <Style Selector="ListBoxItem">
+      <Setter Property="UseLayoutRounding" Value="False"/>
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="Template">
