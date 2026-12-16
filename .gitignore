@@ -1,0 +1,16 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+*.part
+*.zip
+*.tar.gz
+artifacts/
+TestResults/
+.DS_Store
+Thumbs.db
+window-*.png
