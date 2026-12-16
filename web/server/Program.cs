@@ -125,9 +125,19 @@ app.MapPost("/save", async (HttpContext context, Request request) =>
     }
     catch (Exception ex) when (!context.RequestAborted.IsCancellationRequested)
     {
+        var reason = ex.Message.Replace(request.Id, "[video]", StringComparison.Ordinal);
+        reason = System.Text.RegularExpressions.Regex.Replace(reason, @"https?://\S+", "[URL]");
+        Console.Error.WriteLine("Media preparation failed ({0}): {1}", ex.GetType().Name,
+            reason.ReplaceLineEndings(" ")[..Math.Min(reason.ReplaceLineEndings(" ").Length, 350)]);
         var error = ex switch
         {
             OperationCanceledException => "Processing limit reached. Try a shorter video.",
+            _ when reason.Contains("bot", StringComparison.OrdinalIgnoreCase) || reason.Contains("sign in", StringComparison.OrdinalIgnoreCase)
+                => "YouTube requires sign-in for this request. YTSaver only supports anonymous downloads.",
+            _ when reason.Contains("format is not available", StringComparison.OrdinalIgnoreCase)
+                => "This format is unavailable. Try a higher resolution or a different format.",
+            _ when reason.Contains("timed out", StringComparison.OrdinalIgnoreCase)
+                => "YouTube took too long to respond. Please retry.",
             _ when ex.Message.Contains("403") => "YouTube declined this request. Try another public video.",
             _ => "Could not prepare this video. Check that it is public, recorded and under 10 minutes."
         };
