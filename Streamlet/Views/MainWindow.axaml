@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Streamlet.ViewModels" x:Class="Streamlet.Views.MainWindow"
+        x:DataType="vm:MainViewModel" Title="Streamlet" Width="700" Height="630"
+        MinWidth="420" MinHeight="390" Background="#101216" Foreground="#F3F5F8"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#B8BEC9"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="Button, ComboBox, TextBox">
+      <Setter Property="MinHeight" Value="44"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Background" Value="#20242B"/>
+      <Setter Property="BorderBrush" Value="#333943"/>
+      <Setter Property="Padding" Value="12,7"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#68E3BC"/>
+      <Setter Property="Foreground" Value="#09251F"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#91F0D3"/>
+      <Setter Property="Foreground" Value="#09251F"/>
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="#FF978B"/>
+    </Style>
+  </Window.Styles>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="26,24" Spacing="20" MaxWidth="840">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Border Background="#68E3BC" Width="38" Height="38" CornerRadius="11">
+          <PathIcon Width="19" Height="21" Foreground="#0E2521"
+                    Data="M9 0H13V12L18 7L21 10L11 20L1 10L4 7L9 12Z M1 22H21V25H1Z"/>
+        </Border>
+        <TextBlock Text="Streamlet" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel Spacing="8" IsEnabled="{Binding !Busy}">
+        <TextBlock Classes="label" Text="YouTube link"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <TextBox Name="Link" Text="{Binding Url, Mode=TwoWay}" PlaceholderText="Paste a YouTube video URL" />
+          <Button Grid.Column="1" Content="Preview" Command="{Binding Preview}" IsDefault="True"/>
+        </Grid>
+      </StackPanel>
+      <Border Background="#191D23" CornerRadius="12" Padding="12">
+        <Grid ColumnDefinitions="2*,5*" ColumnSpacing="16">
+          <Border Background="#252B33" CornerRadius="7" ClipToBounds="True" Height="98">
+            <Grid>
+              <PathIcon Foreground="#75818F" Data="M2 0L21 12L2 24Z" Width="19" Height="22"/>
+              <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+            </Grid>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="7">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16"
+                       TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding Duration}" Classes="label" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid ColumnDefinitions="2*,3*" ColumnSpacing="16" IsEnabled="{Binding !Busy}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="label" Text="Format"/>
+          <ComboBox Name="Formats" ItemsSource="{Binding Formats}" SelectedItem="{Binding Format, Mode=TwoWay}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="8">
+          <TextBlock Classes="label" Text="Quality"/>
+          <ComboBox IsVisible="{Binding VideoMode}" ItemsSource="{Binding Qualities}" SelectedIndex="{Binding Quality, Mode=TwoWay}"/>
+          <TextBox IsVisible="{Binding !VideoMode}" Text="Best audio" IsReadOnly="True"/>
+        </StackPanel>
+      </Grid>
+      <StackPanel Spacing="8" IsEnabled="{Binding !Busy}">
+        <TextBlock Classes="label" Text="Save to"/>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <TextBox Text="{Binding Folder, Mode=TwoWay}" />
+          <Button Grid.Column="1" Content="Browse…" Click="Browse"/>
+        </Grid>
+      </StackPanel>
+      <StackPanel Spacing="10">
+        <DockPanel MinHeight="21">
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Details}" Classes="label"/>
+          <TextBlock Text="{Binding Status}" Classes.error="{Binding Failed}" TextWrapping="Wrap" Margin="0,0,8,0"/>
+        </DockPanel>
+        <ProgressBar Value="{Binding Percent}" Height="5" CornerRadius="3" Foreground="#68E3BC"
+                     Background="#30353D" IsIndeterminate="{Binding Waiting}"/>
+      </StackPanel>
+      <Grid>
+        <Button Classes="primary" IsVisible="{Binding !Busy}" IsEnabled="{Binding CanSave}"
+                HorizontalAlignment="Stretch" Content="{Binding ActionText}" Command="{Binding Save}" Height="48"/>
+        <Button IsVisible="{Binding Busy}" HorizontalAlignment="Stretch" Content="Cancel"
+                Command="{Binding Cancel}" Height="48"/>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
