@@ -132,6 +132,8 @@ app.MapPost("/save", async (HttpContext context, Request request) =>
         var error = ex switch
         {
             OperationCanceledException => "Processing limit reached. Try a shorter video.",
+            _ when reason.Contains("CERTIFICATE_VERIFY_FAILED", StringComparison.OrdinalIgnoreCase)
+                => "The server could not verify YouTube’s certificate. Please try again later.",
             _ when reason.Contains("bot", StringComparison.OrdinalIgnoreCase) || reason.Contains("sign in", StringComparison.OrdinalIgnoreCase)
                 => "YouTube requires sign-in for this request. YTSaver only supports anonymous downloads.",
             _ when reason.Contains("format is not available", StringComparison.OrdinalIgnoreCase)
@@ -178,7 +180,8 @@ sealed class WebRunner : ProcessRunner
         if (arguments.Contains("--no-playlist"))
             arguments = ["--max-filesize", "150M", "--no-cache-dir", "--socket-timeout", "20",
                 "--retries", "2", "--extractor-retries", "2", "--postprocessor-args", "ffmpeg:-threads 2",
-                .. arguments.Select(a => a == "!is_live" ? "!is_live & duration <= 600" : a)];
+                .. arguments.Where(a => a is not ("--compat-options" or "no-certifi"))
+                    .Select(a => a == "!is_live" ? "!is_live & duration <= 600" : a)];
         return base.Run(tool, arguments, output, token, workingDirectory);
     }
 }
