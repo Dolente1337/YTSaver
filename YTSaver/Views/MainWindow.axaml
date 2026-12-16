@@ -1,83 +1,173 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:YTSaver.ViewModels" x:Class="YTSaver.Views.MainWindow"
         x:DataType="vm:MainViewModel" Title="YTSaver" Width="700" Height="630"
-        MinWidth="420" MinHeight="390" Background="#101216" Foreground="#F3F5F8"
+        MinWidth="420" MinHeight="390" Foreground="#F6E8C9"
         FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" WindowStartupLocation="CenterScreen">
+  <Window.Background>
+    <RadialGradientBrush Center="87%,0%" GradientOrigin="87%,0%" RadiusX="76%" RadiusY="80%">
+      <GradientStop Color="#30261E" Offset="0"/>
+      <GradientStop Color="#151619" Offset="1"/>
+    </RadialGradientBrush>
+  </Window.Background>
+  <Window.Resources>
+    <FontFamily x:Key="Ink">avares://YTSaver/Assets#Cormorant Garamond Light</FontFamily>
+    <SolidColorBrush x:Key="Field" Color="#141517"/>
+    <SolidColorBrush x:Key="Line" Color="#6F5D43"/>
+    <SolidColorBrush x:Key="Gold" Color="#E4BF79"/>
+    <SolidColorBrush x:Key="Cream" Color="#F6E8C9"/>
+    <SolidColorBrush x:Key="Muted" Color="#C0B49F"/>
+    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#201F1E"/>
+    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#6F5D43"/>
+    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#E4BF79"/>
+  </Window.Resources>
   <Window.Styles>
     <Style Selector="TextBlock.label">
-      <Setter Property="Foreground" Value="#B8BEC9"/>
-      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontFamily" Value="{StaticResource Ink}"/>
       <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="FontSize" Value="23"/>
+      <Setter Property="Foreground" Value="{StaticResource Cream}"/>
+    </Style>
+    <Style Selector="TextBlock.detail">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontSize" Value="13"/>
     </Style>
     <Style Selector="Button, ComboBox, TextBox">
-      <Setter Property="MinHeight" Value="44"/>
-      <Setter Property="CornerRadius" Value="8"/>
-      <Setter Property="Background" Value="#20242B"/>
-      <Setter Property="BorderBrush" Value="#333943"/>
+      <Setter Property="MinHeight" Value="46"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="Background" Value="{StaticResource Field}"/>
+      <Setter Property="Foreground" Value="{StaticResource Cream}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Padding" Value="12,7"/>
     </Style>
+    <Style Selector="TextBox">
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Gold}"/>
+      <Setter Property="SelectionBrush" Value="#764330"/>
+      <Setter Property="PlaceholderForeground" Value="{StaticResource Muted}"/>
+    </Style>
+    <Style Selector="TextBox /template/ TextBlock#PART_Placeholder">
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement, TextBox:focus /template/ Border#PART_BorderElement, ComboBox:pointerover /template/ Border#Background">
+      <Setter Property="Background" Value="{StaticResource Field}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
+    </Style>
+    <Style Selector="TextBox:focus">
+      <Setter Property="Foreground" Value="{StaticResource Cream}"/>
+    </Style>
     <Style Selector="Button">
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource Gold}"/>
+      <Setter Property="MinWidth" Value="100"/>
     </Style>
     <Style Selector="ComboBox">
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource Cream}"/>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter, Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#49261F"/>
+      <Setter Property="Foreground" Value="#FFDFAA"/>
+      <Setter Property="BorderBrush" Value="#C77A59"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Choice" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}"
+                  BorderThickness="1" CornerRadius="2">
+            <ContentPresenter Content="{TemplateBinding Content}" Foreground="{StaticResource Muted}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ Border#Choice">
+      <Setter Property="Background" Value="#30261E"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ Border#Choice">
+      <Setter Property="Background" Value="#49261F"/>
+      <Setter Property="BorderBrush" Value="#C77A59"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="#FFDFAA"/>
+    </Style>
+    <Style Selector="ListBoxItem:focus-visible /template/ Border#Choice">
+      <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
     <Style Selector="Button.primary">
-      <Setter Property="Background" Value="#68E3BC"/>
-      <Setter Property="Foreground" Value="#09251F"/>
+      <Setter Property="Background" Value="#DFB46B"/>
+      <Setter Property="Foreground" Value="#211912"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="16"/>
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
-      <Setter Property="Background" Value="#91F0D3"/>
-      <Setter Property="Foreground" Value="#09251F"/>
+      <Setter Property="Background" Value="#F4CD83"/>
+      <Setter Property="Foreground" Value="#1B1813"/>
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#AD9061"/>
+      <Setter Property="Foreground" Value="#211912"/>
     </Style>
     <Style Selector="TextBlock.error">
-      <Setter Property="Foreground" Value="#FF978B"/>
+      <Setter Property="Foreground" Value="#FFA98A"/>
     </Style>
   </Window.Styles>
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="26,24" Spacing="20" MaxWidth="840">
-      <StackPanel Orientation="Horizontal" Spacing="12">
-        <Border Background="#68E3BC" Width="38" Height="38" CornerRadius="11">
-          <PathIcon Width="19" Height="21" Foreground="#0E2521"
-                    Data="M9 0H13V12L18 7L21 10L11 20L1 10L4 7L9 12Z M1 22H21V25H1Z"/>
-        </Border>
-        <TextBlock Text="YTSaver" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"/>
-      </StackPanel>
-      <StackPanel Spacing="8" IsEnabled="{Binding !Busy}">
+    <StackPanel Margin="26,20" Spacing="14" MaxWidth="660">
+      <Border BorderBrush="#504332" BorderThickness="0,0,0,1" Padding="0,0,0,12">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <TextBlock Classes="label" Text="YTSaver" FontSize="54" LetterSpacing="-2"/>
+          <TextBlock Grid.Column="2" Classes="label" Text="Dolente" FontFamily="avares://YTSaver/Assets/Italic#Cormorant Garamond Light" FontStyle="Italic" FontSize="31"
+                     VerticalAlignment="Center" Foreground="{StaticResource Gold}"/>
+        </Grid>
+      </Border>
+      <StackPanel Spacing="5" IsEnabled="{Binding !Busy}">
         <TextBlock Classes="label" Text="YouTube link"/>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
           <TextBox Name="Link" Text="{Binding Url, Mode=TwoWay}" PlaceholderText="Paste a YouTube video URL" />
           <Button Grid.Column="1" Content="Preview" Command="{Binding Preview}" IsDefault="True"/>
         </Grid>
       </StackPanel>
-      <Border Background="#191D23" CornerRadius="12" Padding="12">
+      <Border Background="#201F1E" BorderBrush="#504332" BorderThickness="1" CornerRadius="2" Padding="10">
         <Grid ColumnDefinitions="2*,5*" ColumnSpacing="16">
-          <Border Background="#252B33" CornerRadius="7" ClipToBounds="True" Height="98">
+          <Border Background="#141517" CornerRadius="2" ClipToBounds="True" Height="80">
             <Grid>
-              <PathIcon Foreground="#75818F" Data="M2 0L21 12L2 24Z" Width="19" Height="22"/>
+              <PathIcon Foreground="#E4BF79" Data="M2 0L21 12L2 24Z" Width="19" Height="22"/>
               <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
             </Grid>
           </Border>
           <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="7">
             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16"
                        TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>
-            <TextBlock Text="{Binding Duration}" Classes="label" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Duration}" Classes="detail" TextWrapping="Wrap"/>
           </StackPanel>
         </Grid>
       </Border>
-      <Grid ColumnDefinitions="2*,3*" ColumnSpacing="16" IsEnabled="{Binding !Busy}">
-        <StackPanel Spacing="8">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsEnabled="{Binding !Busy}">
+        <StackPanel Spacing="5">
           <TextBlock Classes="label" Text="Format"/>
-          <ComboBox Name="Formats" ItemsSource="{Binding Formats}" SelectedItem="{Binding Format, Mode=TwoWay}"/>
+          <ListBox Name="Formats" ItemsSource="{Binding Formats}" SelectedItem="{Binding Format, Mode=TwoWay}"
+                   SelectionMode="AlwaysSelected" Height="46" Padding="0" BorderThickness="0" Background="Transparent"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><UniformGrid Rows="1" Columns="3" UseLayoutRounding="False"/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+          </ListBox>
         </StackPanel>
-        <StackPanel Grid.Column="1" Spacing="8">
+        <StackPanel Grid.Column="1" Spacing="5">
           <TextBlock Classes="label" Text="Quality"/>
           <ComboBox IsVisible="{Binding VideoMode}" ItemsSource="{Binding Qualities}" SelectedIndex="{Binding Quality, Mode=TwoWay}"/>
           <TextBox IsVisible="{Binding !VideoMode}" Text="Best audio" IsReadOnly="True"/>
         </StackPanel>
       </Grid>
-      <StackPanel Spacing="8" IsEnabled="{Binding !Busy}">
+      <StackPanel Spacing="5" IsEnabled="{Binding !Busy}">
         <TextBlock Classes="label" Text="Save to"/>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
           <TextBox Text="{Binding Folder, Mode=TwoWay}" />
@@ -86,15 +176,21 @@
       </StackPanel>
       <StackPanel Spacing="10">
         <DockPanel MinHeight="21">
-          <TextBlock DockPanel.Dock="Right" Text="{Binding Details}" Classes="label"/>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Details}" Classes="detail"/>
           <TextBlock Text="{Binding Status}" Classes.error="{Binding Failed}" TextWrapping="Wrap" Margin="0,0,8,0"/>
         </DockPanel>
-        <ProgressBar Value="{Binding Percent}" Height="5" CornerRadius="3" Foreground="#68E3BC"
-                     Background="#30353D" IsIndeterminate="{Binding Waiting}"/>
+        <ProgressBar Value="{Binding Percent}" Height="4" CornerRadius="1" Foreground="{StaticResource Gold}"
+                     Background="#504332" IsIndeterminate="{Binding Waiting}"/>
       </StackPanel>
       <Grid>
         <Button Classes="primary" IsVisible="{Binding !Busy}" IsEnabled="{Binding CanSave}"
-                HorizontalAlignment="Stretch" Content="{Binding ActionText}" Command="{Binding Save}" Height="48"/>
+                HorizontalAlignment="Stretch" Command="{Binding Save}" Height="48">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <PathIcon Width="17" Height="17" IsVisible="{Binding !Failed}"
+                      Data="M9 0H11V12L16 7L17.4 8.4L10 15.8L2.6 8.4L4 7L9 12Z M0 14H2V18H18V14H20V20H0Z"/>
+            <TextBlock Text="{Binding ActionText}"/>
+          </StackPanel>
+        </Button>
         <Button IsVisible="{Binding Busy}" HorizontalAlignment="Stretch" Content="Cancel"
                 Command="{Binding Cancel}" Height="48"/>
       </Grid>

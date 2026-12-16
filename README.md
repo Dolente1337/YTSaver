@@ -9,8 +9,8 @@ Open the [latest release](https://github.com/Dolente1337/YTSaver/releases/latest
 
 | System | File | How to start |
 | --- | --- | --- |
-| Windows x64 | `YTSaver-1.1.0-win-x64.zip` | Right-click the ZIP, choose **Extract All**, then open **YTSaver.exe** in the extracted folder. |
-| Linux x64 (glibc, X11 or XWayland) | `YTSaver-1.1.0-linux-x64.tar.gz` | Extract the archive in your home folder and open **YTSaver**. If needed, enable **Allow executing file as program** in the file's permissions. |
+| Windows x64 | `YTSaver-1.1.1-win-x64.zip` | Right-click the ZIP, choose **Extract All**, then open **YTSaver.exe** in the extracted folder. |
+| Linux x64 (glibc, X11 or XWayland) | `YTSaver-1.1.1-linux-x64.tar.gz` | Extract the archive in your home folder and open **YTSaver**. If needed, enable **Allow executing file as program** in the file's permissions. |
 
 Keep all extracted files together. To upgrade, close the app and extract the new archive into a fresh folder. The release includes `SHA256SUMS` for optional integrity checks.
 
@@ -82,7 +82,7 @@ This downloads the lowest listed video resolution to temporary storage and remov
 
 ## Licensing and sources
 
-YTSaver is MIT licensed. See LICENSE and the notices folder for the runtime, Avalonia, fonts, graphics libraries, Joveler and liblzma notices.
+YTSaver is MIT licensed. Headings use the local Cormorant Garamond fonts from dolente.se under the SIL Open Font License 1.1. See LICENSE and the notices folder for the runtime, Avalonia, fonts, graphics libraries, Joveler and liblzma notices.
 
 The following programs run as separate processes. The release archives do not redistribute their executables. YTSaver obtains unmodified releases directly from each publisher. Their own licenses and third-party terms apply.
 

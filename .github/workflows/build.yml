@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   release:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Release YTSaver v1.1.0'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Release YTSaver v1.1.1'))
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -76,6 +76,7 @@ jobs:
           sha256sum *.zip *.tar.gz > SHA256SUMS
           gh release create "v$version" --target "$GITHUB_SHA" --title "YTSaver $version" --notes 'Standalone desktop downloads for Windows and Linux x64.
 
+          - The desktop interface now matches Dolente, with locally bundled Cormorant Garamond, warm gold controls and a three-way format selector.
           - Paste a YouTube link, preview the video and save MP4, WebM or MP3.
           - The .NET runtime is included. YTSaver downloads and verifies yt-dlp, Deno and FFmpeg on first use and checks yt-dlp for updates.
           - No administrator rights or PATH changes are required.

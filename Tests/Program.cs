@@ -134,10 +134,15 @@ foreach (var width in new[] { 700, 420 })
 {
     window.Width = width;
     using var frame = window.CaptureRenderedFrame();
+    var formats = window.FindControl<ListBox>("Formats")!;
+    Check(formats.ItemCount == 3 && formats.ContainerFromIndex(2)!.Bounds.Right <= formats.Bounds.Width + 1,
+        $"format choices at {width}px");
     Check(frame != null && window.FindControl<TextBox>("Link")!.Bounds.Width > 100, $"window at {width}px");
 }
-window.FindControl<ComboBox>("Formats")!.SelectedIndex = 2;
+window.FindControl<ListBox>("Formats")!.SelectedIndex = 2;
 Check(window.DataContext is MainViewModel { VideoMode: false }, "MP3 selection binding");
+window.FindControl<ListBox>("Formats")!.SelectedIndex = 1;
+Check(window.DataContext is MainViewModel { VideoMode: true, Format: OutputFormat.WebM }, "WebM selection binding");
 window.Close();
 
 sealed class FixtureRunner : ProcessRunner
